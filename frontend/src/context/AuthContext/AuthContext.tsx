@@ -16,7 +16,7 @@ interface ErrorResponse {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
-const BASE_URL = 'https://outdry-backend.orangeforest-84325f96.polandcentral.azurecontainerapps.io'
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? ''
 
 export const api = axios.create({
   baseURL: `${BASE_URL}/`,

@@ -11,8 +11,8 @@
 *.iws
 out/
 
-# Spring Boot configuration files
-application.yml
+# Local Spring Boot overrides (application.yml holds no secrets and is committed)
+application-local.yml
 
 # Maven specific files
 target/
