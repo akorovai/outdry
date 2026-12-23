@@ -7,14 +7,13 @@ const useAddresses = (token: string | null) => {
   const [addresses, setAddresses] = useState<IAddressInfo[]>([])
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
-  const { user } = useAuth()
-  const API_BASE_URL = `https://outdry-backend.orangeforest-84325f96.polandcentral.azurecontainerapps.io`
+  const { user, BASE_URL } = useAuth()
 
   const fetchAddresses = async () => {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/addresses`, {
+      const response = await axios.get(`${BASE_URL}/api/addresses`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -41,7 +40,7 @@ const useAddresses = (token: string | null) => {
         userId: parseInt(user?.userId || '0', 10),
       }
 
-      const response = await axios.post(`${API_BASE_URL}/api/addresses`, addressWithoutId, {
+      const response = await axios.post(`${BASE_URL}/api/addresses`, addressWithoutId, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -57,7 +56,7 @@ const useAddresses = (token: string | null) => {
 
   const editAddress = async (addressId: number, updatedAddress: IAddressInfo) => {
     try {
-      const response = await axios.put(`${API_BASE_URL}/api/addresses/${addressId}`, updatedAddress, {
+      const response = await axios.put(`${BASE_URL}/api/addresses/${addressId}`, updatedAddress, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -71,7 +70,7 @@ const useAddresses = (token: string | null) => {
 
   const deleteAddress = async (addressId: number) => {
     try {
-      await axios.delete(`${API_BASE_URL}/api/addresses/${addressId}`, {
+      await axios.delete(`${BASE_URL}/api/addresses/${addressId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

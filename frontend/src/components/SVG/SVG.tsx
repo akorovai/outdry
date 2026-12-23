@@ -255,8 +255,7 @@ const SmallCross: FC<LogoProps> = ({ color }) => {
     </svg>
   )
 }
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const Visa: FC<LogoProps> = ({ color }) => {
+const Visa: FC<LogoProps> = () => {
   return (
     <svg xmlns='http://www.w3.org/2000/svg' width='30' height='25' viewBox='0 0 30 25' fill='none'>
       <path
@@ -268,8 +267,7 @@ const Visa: FC<LogoProps> = ({ color }) => {
     </svg>
   )
 }
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const MasterCard: FC<LogoProps> = ({ color }) => {
+const MasterCard: FC<LogoProps> = () => {
   return (
     <svg xmlns='http://www.w3.org/2000/svg' width='21' height='15' viewBox='0 0 21 15' fill='none'>
       <path
@@ -294,8 +292,7 @@ const MasterCard: FC<LogoProps> = ({ color }) => {
   )
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const PayPal: FC<LogoProps> = ({ color }) => {
+const PayPal: FC<LogoProps> = () => {
   return (
     <svg xmlns='http://www.w3.org/2000/svg' width='10' height='15' viewBox='0 0 10 15' fill='none'>
       <path
