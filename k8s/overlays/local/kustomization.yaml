@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: outdry
+resources:
+  - ../../base
+secretGenerator:
+  - name: outdry-secrets
+    envs:
+      - secrets.env

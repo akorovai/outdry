@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext/AuthContext.tsx'
 const useOrders = () => {
   const [orders, setOrders] = useState<OrderResponse[]>([])
   const [loading, setLoading] = useState<boolean>(true)
-  const { token } = useAuth()
+  const { token, BASE_URL } = useAuth()
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -14,7 +14,7 @@ const useOrders = () => {
 
       try {
         const response = await axios.get(
-          'https://outdry-backend.orangeforest-84325f96.polandcentral.azurecontainerapps.io/api/orders',
+          `${BASE_URL}/api/orders`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -35,7 +35,7 @@ const useOrders = () => {
     }
 
     fetchOrders()
-  }, [token]) // Добавляем token в зависимости useEffect
+  }, [token, BASE_URL]) // Добавляем token в зависимости useEffect
 
   return { orders, loading }
 }

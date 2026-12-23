@@ -1,6 +1,7 @@
 package dev.akorovai.backend.security;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -17,6 +18,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
@@ -29,6 +31,9 @@ public class SecurityConfig {
 
     private final AuthenticationProvider authenticationProvider;
     private final JwtFilter jwtFilter;
+
+    @Value("${application.cors.allowed-origins}")
+    private List<String> allowedOrigins;
 
     private static final Map<String, Map<HttpMethod, String[]>> ROLE_PATHS = Map.of(
             "PUBLIC", Map.of(
@@ -80,6 +85,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(request -> {
+                    request.requestMatchers("/actuator/health/**").permitAll();
                     configurePublicPaths(request);
                     configureRoleBasedPaths(request);
                     request.anyRequest().authenticated();
@@ -114,7 +120,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.addAllowedOrigin("http://localhost:5173");
+        configuration.setAllowedOrigins(allowedOrigins);
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
         configuration.setAllowCredentials(true);
